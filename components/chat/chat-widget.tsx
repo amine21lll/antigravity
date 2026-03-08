@@ -49,8 +49,8 @@ export function ChatWidget() {
 
   const getMessageText = (message: (typeof messages)[0]) => {
     return message.parts
-      .filter((part) => part.type === "text")
-      .map((part) => (part as { type: "text"; text: string }).text)
+      .filter((part: any) => part.type === "text")
+      .map((part: any) => (part as { type: "text"; text: string }).text)
       .join("")
   }
 
@@ -65,6 +65,7 @@ export function ChatWidget() {
         )}
         aria-label="Chat with Assistant"
       >
+        <Image
           src={MASCOT_URL || "/placeholder.svg"}
           alt="World Cup 2026 Assistant"
           width={80}
@@ -141,7 +142,7 @@ export function ChatWidget() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {messages.map((message) => (
+                  {messages.map((message: any) => (
                     <div
                       key={message.id}
                       className={cn("flex gap-3", message.role === "user" ? "justify-end" : "justify-start")}
